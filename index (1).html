@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11112b">
+<title>IQ Arcade — Play Smart. Think Fast.</title>
+<style>
+:root{--bg:#101027;--panel:#1b1b3d;--panel2:#252550;--ink:#f7f7ff;--muted:#b7b7d6;--pink:#ff4fa3;--purple:#9b7bff;--cyan:#49d9ff;--yellow:#ffd65a;--green:#54e6a5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 5%,#34205e 0,transparent 32%),radial-gradient(circle at 90% 20%,#143e61 0,transparent 30%),var(--bg)}
+button{font:inherit;cursor:pointer;border:0}.wrap{max-width:1050px;margin:auto;padding:24px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #9b7bff55}.brand h1{font-size:clamp(22px,4vw,31px);margin:0;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:800}.topstats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#ffffff12;border:1px solid #ffffff20;padding:9px 13px;border-radius:99px;color:var(--muted);font-size:13px}.pill b{color:white}.hero{text-align:center;padding:30px 15px 24px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:3px}.hero h2{font-size:clamp(36px,7vw,66px);line-height:1.02;margin:12px 0;background:linear-gradient(90deg,#fff,var(--cyan),#d8a5ff,var(--pink));background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;margin:0 auto 24px;max-width:570px}.btn{border-radius:13px;padding:13px 19px;font-weight:850;color:#17142e;background:linear-gradient(100deg,var(--yellow),#ff9b72);box-shadow:0 8px 24px #ff9b7240;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{color:white;background:#ffffff12;border:1px solid #ffffff25;box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 14px}.sectionhead h3{margin:0;font-size:20px}.sectionhead span{color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cat{min-height:135px;text-align:left;padding:18px;border-radius:18px;background:linear-gradient(145deg,#292957,#1a1a3a);border:1px solid #ffffff17;color:white;position:relative;overflow:hidden;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:#ffffff55}.cat .emoji{font-size:29px}.cat strong{display:block;font-size:17px;margin-top:9px}.cat small{color:var(--muted)}.cat:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-30px;bottom:-40px;background:var(--glow);opacity:.16;filter:blur(4px)}.modes{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 26px}.game{display:none;background:linear-gradient(145deg,#22224a,#171735);border:1px solid #ffffff20;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px #0005}.game.active{display:block}.gamebar{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}.progress{height:7px;background:#ffffff18;border-radius:9px;margin:16px 0 24px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));transition:width .25s}.timer{font-weight:900;color:var(--yellow)}.question{font-size:clamp(22px,4vw,31px);line-height:1.25;margin:12px 0 23px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{padding:16px;text-align:left;border-radius:13px;background:#ffffff0c;border:1px solid #ffffff20;color:white;font-weight:700;min-height:62px}.answer:hover:not(:disabled){background:#ffffff18;border-color:var(--cyan)}.answer.correct{border-color:var(--green);background:#54e6a522}.answer.wrong{border-color:var(--pink);background:#ff4fa322}.feedback{min-height:28px;color:var(--muted);margin:16px 0 4px;font-weight:700}.gameactions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.result{text-align:center;padding:22px 5px}.result .big{font-size:54px}.result h2{font-size:34px;margin:5px}.result p{color:var(--muted)}.statsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px auto;max-width:600px}.stat{background:#ffffff0d;border:1px solid #ffffff17;border-radius:14px;padding:14px}.stat b{display:block;font-size:23px}.stat small{color:var(--muted)}.bottomgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}.box{background:#ffffff0b;border:1px solid #ffffff17;border-radius:18px;padding:18px}.box h3{margin:0 0 12px}.muted{color:var(--muted)}.leaderrow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:14px}.achievement{display:inline-block;background:#ffd65a18;border:1px solid #ffd65a45;color:#ffe18a;border-radius:9px;padding:7px 9px;margin:4px;font-size:12px}.footer{text-align:center;color:#777799;font-size:12px;margin-top:30px}.hide{display:none!important}
+@media(max-width:650px){.categories{grid-template-columns:repeat(2,1fr)}.answers{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.bottomgrid{grid-template-columns:1fr}.cat{min-height:120px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🧠</div><div><h1>IQ ARCADE</h1><small>PLAY SMART. THINK FAST.</small></div></div>
+ <div class="topstats"><button class="pill" id="musicToggle" onclick="toggleMusic()" aria-pressed="false">🎵 Music: Off</button><div class="pill">⭐ Best score: <b id="bestTop">0</b></div><div class="pill">⚡ XP: <b id="xpTop">0</b></div></div>
+</header>
+<main>
+<section id="home">
+ <div class="hero"><div class="eyebrow">YOUR KNOWLEDGE. YOUR ARENA.</div><h2>LET'S PLAY.</h2><p>Test what you know, discover what you don't, and climb your personal high-score board.</p><button class="btn" onclick="startGame('quick')">▶ QUICK PLAY</button></div>
+ <div class="sectionhead"><h3>Choose your arena</h3><span>15 questions per category</span></div>
+ <div class="categories" id="categories"></div>
+ <div class="sectionhead"><h3>Game modes</h3><span>Pick your challenge</span></div>
+ <div class="modes"><button class="btn secondary" onclick="startGame('quick')">⚡ Quick Play · 10 questions</button><button class="btn secondary" onclick="startGame('endless')">♾️ Endless Mode</button></div>
+ <div class="bottomgrid">
+  <div class="box"><h3>🏆 Hall of Fame</h3><div id="leaderboard" class="muted">Play a game to start your score history.</div></div>
+  <div class="box"><h3>🎖️ Achievements</h3><div id="achievements" class="muted">Your badges will appear here as you play.</div></div>
+ </div>
+</section>
+<section class="game" id="game">
+ <div class="gamebar"><span id="modeLabel">QUICK PLAY</span><span>Score <b id="score">0</b> · Streak <b id="streak">0</b></span><span class="timer">⏱ <b id="time">10</b>s</span></div>
+ <div class="progress"><i id="progress"></i></div>
+ <div class="gamebar"><span id="qCount">QUESTION 1 / 10</span><span id="difficulty">MEDIUM</span></div>
+ <h2 class="question" id="question"></h2>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback"></div>
+ <div class="gameactions"><button class="btn secondary" onclick="quitGame()">Exit game</button><button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next question →</button></div>
+</section>
+<section class="game" id="results"><div class="result"><div class="big">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2 id="resultTitle">Nice work!</h2><p id="resultMessage"></p><div class="statsgrid"><div class="stat"><b id="finalScore">0</b><small>Points</small></div><div class="stat"><b id="finalCorrect">0/10</b><small>Correct</small></div><div class="stat"><b id="finalAccuracy">0%</b><small>Accuracy</small></div></div><button class="btn" onclick="goHome()">Back to arcade</button> <button class="btn secondary" onclick="startGame('quick')">Play again</button></div></section>
+</main>
+<div class="footer">IQ ARCADE · A little knowledge goes a long way.</div>
+</div>
+<script>
+const bank={
+"Animals":[
+["What is the largest land animal?","African elephant","Rhinoceros","Giraffe","Hippopotamus",0,"easy"],
+["Which animal is known as the fastest land animal?","Lion","Cheetah","Horse","Leopard",1,"easy"],
+["What do pandas primarily eat?","Fish","Bamboo","Fruit","Insects",1,"easy"],
+["Which mammal can truly fly?","Flying squirrel","Bat","Sugar glider","Colugo",1,"easy"],
+["What is a group of lions called?","Pack","Herd","Pride","Colony",2,"easy"],
+["Which sea creature has three hearts?","Shark","Octopus","Dolphin","Sea turtle",1,"medium"],
+["What is the only mammal capable of sustained flight?","Bat","Flying fox","Flying squirrel","Lemur",0,"medium"],
+["Which bird is famous for mimicking human speech?","Eagle","Parrot","Penguin","Ostrich",1,"easy"],
+["What is the largest animal on Earth?","African elephant","Blue whale","Whale shark","Giant squid",1,"easy"],
+["Which animal has fingerprints remarkably similar to humans?","Koala","Panda","Sloth","Raccoon",0,"medium"],
+["How many legs does a lobster have?","Six","Eight","Ten","Twelve",2,"medium"],
+["What is a baby kangaroo called?","Calf","Joey","Cub","Pup",1,"easy"],
+["Which animal sleeps standing up?","Flamingo","Dolphin","Rabbit","Otter",0,"medium"],
+["What is the largest living species of lizard?","Iguana","Komodo dragon","Monitor gecko","Chameleon",1,"medium"],
+["Which animal uses echolocation to navigate?","Bat","Camel","Peacock","Tortoise",0,"easy"]],
+"Sports":[
+["How many players from one basketball team are on the court?","4","5","6","7",1,"easy"],
+["How many holes are in a standard round of golf?","9","12","18","21",2,"easy"],
+["In soccer, what is it called when a player scores three goals in a game?","Triple play","Hat-trick","Treble","Clean sweep",1,"easy"],
+["Which country hosted the 2016 Summer Olympics?","China","Brazil","Japan","United Kingdom",1,"easy"],
+["What does NBA stand for?","National Basketball Association","North Baseball Alliance","National Boxing Association","North Basketball Arena",0,"easy"],
+["In tennis, what score comes after 30?","35","40","45","50",1,"easy"],
+["How long is a marathon?","26.2 miles","20 miles","30 miles","24 miles",0,"medium"],
+["Which sport uses a pommel horse?","Gymnastics","Wrestling","Equestrian","Track",0,"medium"],
+["How many points is a touchdown worth in American football?","3","6","7","8",1,"easy"],
+["Which country is credited with inventing modern baseball?","Canada","United States","England","Cuba",1,"medium"],
+["What is the maximum score with one dart in standard darts?","20","50","60","100",2,"medium"],
+["In volleyball, how many touches may a team take before sending the ball over?","2","3","4","5",1,"easy"],
+["Which Grand Slam tennis tournament is played on grass?","French Open","US Open","Wimbledon","Australian Open",2,"medium"],
+["What color jersey is worn by the leader of the Tour de France?","Green","Yellow","White","Red",1,"medium"],
+["How many minutes are in a regulation soccer match, excluding added time?","80","90","100","120",1,"easy"]],
+"History":[
+["Who was the first president of the United States?","Thomas Jefferson","George Washington","John Adams","James Madison",1,"easy"],
+["The ancient pyramids of Giza are in which country?","Mexico","Egypt","Greece","Jordan",1,"easy"],
+["In what year did World War II end?","1943","1945","1947","1950",1,"easy"],
+["Who was known as the Maid of Orléans?","Cleopatra","Joan of Arc","Queen Victoria","Marie Curie",1,"medium"],
+["Which civilization built Machu Picchu?","Maya","Aztec","Inca","Olmec",2,"medium"],
+["The Renaissance began in which country?","France","Italy","Spain","Germany",1,"medium"],
+["Who was the first person to walk on the Moon?","Buzz Aldrin","Neil Armstrong","Yuri Gagarin","John Glenn",1,"easy"],
+["Which wall fell in 1989, symbolizing the end of the Cold War era in Europe?","Great Wall","Berlin Wall","Hadrian's Wall","Western Wall",1,"easy"],
+["Who was the British prime minister during most of World War II?","Neville Chamberlain","Winston Churchill","Clement Attlee","Margaret Thatcher",1,"medium"],
+["What was the name of the ship on which the Pilgrims traveled in 1620?","Santa Maria","Mayflower","Endeavour","Beagle",1,"easy"],
+["Which empire was ruled by Julius Caesar?","Persian","Roman","Ottoman","Mongol",1,"easy"],
+["In what year did the United States declare independence?","1492","1776","1812","1789",1,"easy"],
+["Who was the first woman to fly solo across the Atlantic?","Amelia Earhart","Bessie Coleman","Harriet Quimby","Valentina Tereshkova",0,"medium"],
+["Which ancient city was buried by the eruption of Mount Vesuvius?","Athens","Pompeii","Sparta","Carthage",1,"medium"],
+["What was the name of the first artificial satellite launched into space?","Apollo 1","Sputnik 1","Explorer 1","Vostok 1",1,"medium"]],
+"Science":[
+["What planet is known as the Red Planet?","Venus","Mars","Jupiter","Mercury",1,"easy"],
+["What is the chemical symbol for gold?","Go","Gd","Au","Ag",2,"easy"],
+["What gas do plants absorb from the atmosphere?","Oxygen","Carbon dioxide","Nitrogen","Hydrogen",1,"easy"],
+["How many bones are in the typical adult human body?","186","206","226","246",1,"medium"],
+["What is the closest star to Earth?","Sirius","The Sun","Proxima Centauri","Polaris",1,"easy"],
+["What is the hardest naturally occurring substance?","Quartz","Diamond","Granite","Titanium",1,"easy"],
+["What is the center of an atom called?","Electron","Nucleus","Proton","Orbit",1,"medium"],
+["Which force keeps planets in orbit around the Sun?","Magnetism","Gravity","Friction","Pressure",1,"easy"],
+["At what temperature does water freeze in Celsius?","0","10","32","100",0,"easy"],
+["What is the largest organ of the human body?","Liver","Skin","Lungs","Brain",1,"medium"],
+["Which blood cells help fight infection?","Red blood cells","White blood cells","Platelets","Plasma",1,"medium"],
+["What is the study of earthquakes called?","Ecology","Seismology","Meteorology","Geology",1,"medium"],
+["Which part of a plant conducts most photosynthesis?","Roots","Leaves","Flowers","Seeds",1,"easy"],
+["What is the approximate speed of light in a vacuum?","300,000 km/s","30,000 km/s","3,000 km/s","3 million km/s",0,"hard"],
+["Which particle has a negative electric charge?","Proton","Neutron","Electron","Photon",2,"medium"]],
+"Geography":[
+["What is the largest ocean on Earth?","Atlantic","Indian","Pacific","Arctic",2,"easy"],
+["What is the capital of Japan?","Kyoto","Tokyo","Osaka","Hiroshima",1,"easy"],
+["Which continent is the Sahara Desert located on?","Asia","Africa","Australia","South America",1,"easy"],
+["What is the longest river in South America?","Nile","Amazon","Orinoco","Paraná",1,"medium"],
+["Mount Everest is part of which mountain range?","Andes","Alps","Himalayas","Rockies",2,"easy"],
+["Which country has the most natural lakes?","Russia","Canada","United States","Finland",1,"medium"],
+["What is the smallest country in the world by area?","Monaco","Vatican City","Malta","San Marino",1,"medium"],
+["Which U.S. state is known as the Sunshine State?","California","Florida","Arizona","Hawaii",1,"easy"],
+["What is the capital of Australia?","Sydney","Melbourne","Canberra","Perth",2,"medium"],
+["Which river runs through Paris?","Thames","Seine","Danube","Rhine",1,"easy"],
+["What is the world's largest hot desert?","Gobi","Sahara","Arabian","Kalahari",1,"medium"],
+["Which country is home to the city of Marrakech?","Morocco","Egypt","Turkey","Tunisia",0,"medium"],
+["Which U.S. state has the longest coastline?","Florida","Alaska","California","Texas",1,"hard"],
+["What is the capital of Kenya?","Lagos","Nairobi","Kampala","Accra",1,"medium"],
+["Which European country is shaped like a boot?","Greece","Italy","Portugal","Croatia",1,"easy"]],
+"General Knowledge":[
+["How many sides does a hexagon have?","5","6","7","8",1,"easy"],
+["Which language has the most native speakers worldwide?","English","Spanish","Mandarin Chinese","Hindi",2,"medium"],
+["What is the currency of the United Kingdom?","Euro","Pound sterling","Dollar","Franc",1,"easy"],
+["How many colors are traditionally listed in a rainbow?","5","6","7","8",2,"easy"],
+["Which instrument has 88 keys?","Violin","Piano","Harp","Accordion",1,"easy"],
+["What does the acronym WWW stand for?","World Wide Web","Web World Wire","Wide World Window","World Web Watch",0,"easy"],
+["Which month has an extra day in a leap year?","January","February","March","April",1,"easy"],
+["What is the main ingredient in traditional hummus?","Lentils","Chickpeas","Black beans","Peas",1,"medium"],
+["How many degrees are in a right angle?","45","90","180","360",1,"easy"],
+["Which company created the iPhone?","Microsoft","Apple","Samsung","Google",1,"easy"],
+["What is the name for a word that reads the same backward and forward?","Anagram","Palindrome","Synonym","Acronym",1,"medium"],
+["Which chess piece moves in an L shape?","Bishop","Knight","Rook","Queen",1,"easy"],
+["What is the fear of spiders called?","Claustrophobia","Arachnophobia","Acrophobia","Agoraphobia",1,"medium"],
+["Which artist painted the Mona Lisa?","Michelangelo","Leonardo da Vinci","Raphael","Donatello",1,"medium"],
+["How many items are in a baker's dozen?","10","12","13","14",2,"medium"]]
+};
+const icons={"Animals":"🐾","Sports":"🏀","History":"🏛️","Science":"🔬","Geography":"🌎","General Knowledge":"🧠"};
+const colors={"Animals":"#54e6a5","Sports":"#ff9b72","History":"#ffd65a","Science":"#49d9ff","Geography":"#9b7bff","General Knowledge":"#ff4fa3"};
+let state={mode:"quick",questions:[],index:0,score:0,correct:0,streak:0,answered:false,time:10,interval:null,category:""};
+let audioCtx=null,musicOn=false,musicTimer=null,musicStep=0;
+const $=id=>document.getElementById(id);
+function getData(){try{return JSON.parse(localStorage.getItem("iqArcadeData"))||{best:0,xp:0,games:0,scores:[],badges:[]}}catch(e){return {best:0,xp:0,games:0,scores:[],badges:[]}}}
+function saveData(d){localStorage.setItem("iqArcadeData",JSON.stringify(d));renderProfile()}
+function renderProfile(){let d=getData();$("bestTop").textContent=d.best;$("xpTop").textContent=d.xp;$("leaderboard").innerHTML=d.scores.length?d.scores.slice(0,6).map((s,i)=>`<div class="leaderrow"><span>${["🥇","🥈","🥉","🏅","🏅","🏅"][i]} ${s.mode}</span><b>${s.score.toLocaleString()} pts</b></div>`).join(""):"Play a game to start your score history.";$("achievements").innerHTML=d.badges.length?d.badges.map(b=>`<span class="achievement">🏅 ${b}</span>`).join(""):'<span class="muted">Your badges will appear here as you play.</span>'}
+function renderCategories(){$("categories").innerHTML=Object.keys(bank).map(c=>`<button class="cat" style="--glow:${colors[c]}" onclick="startGame('category','${c}')"><span class="emoji">${icons[c]}</span><strong>${c}</strong><small>15 questions · Challenge</small></button>`).join("")}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function startGame(mode,cat=""){clearInterval(state.interval);state={mode,category:cat,questions:[],index:0,score:0,correct:0,streak:0,answered:false,time:10,interval:null};let all=cat?bank[cat]:Object.values(bank).flat();state.questions=shuffle(all).slice(0,mode==="quick"?10:mode==="category"?15:all.length);$("home").classList.add("hide");$("results").classList.remove("active");$("game").classList.add("active");$("modeLabel").textContent=mode==="quick"?"⚡ QUICK PLAY":mode==="endless"?"♾️ ENDLESS MODE":icons[cat]+" "+cat.toUpperCase();showQuestion()}
+function showQuestion(){let q=state.questions[state.index];state.answered=false;state.time=10;$("time").textContent=10;$("score").textContent=state.score;$("streak").textContent=state.streak;$("qCount").textContent=`QUESTION ${state.index+1} / ${state.questions.length}`;$("progress").style.width=(state.index/state.questions.length*100)+"%";$("difficulty").textContent=q[6].toUpperCase();$("question").textContent=q[0];$("feedback").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent=state.index===state.questions.length-1?"See results →":"Next question →";$("answers").innerHTML=q.slice(1,5).map((a,i)=>`<button class="answer" onclick="answer(${i},this)"><b>${["A","B","C","D"][i]}.</b> &nbsp;${a}</button>`).join("");clearInterval(state.interval);state.interval=setInterval(()=>{state.time--;$("time").textContent=state.time;if(state.time<=0){clearInterval(state.interval);if(!state.answered)answer(-1,null)}},1000)}
+function answer(choice,btn){if(state.answered)return;state.answered=true;clearInterval(state.interval);let q=state.questions[state.index],correct=choice===q[5],buttons=[...$("answers").children];buttons.forEach((b,i)=>{b.disabled=true;if(i===q[5])b.classList.add("correct");if(i===choice&&!correct)b.classList.add("wrong")});if(correct){let speed=state.time*10,streakBonus=Math.min(state.streak*15,75),base=q[6]==="hard"?150:q[6]==="medium"?120:100;let earned=base+speed+streakBonus;state.score+=earned;state.correct++;state.streak++;$("feedback").textContent=`✓ Correct! +${earned} points${state.streak>1?" · "+state.streak+" in a row!":""}`;tone(660,.1)}else{state.streak=0;$("feedback").textContent=choice===-1?`⏰ Time's up! Correct answer: ${q[1+q[5]]}`:`Not quite. Correct answer: ${q[1+q[5]]}`;tone(190,.16)}$("score").textContent=state.score;$("streak").textContent=state.streak;$("nextBtn").disabled=false}
+function nextQuestion(){if(!state.answered)return;if(state.index<state.questions.length-1){state.index++;showQuestion()}else finishGame()}
+function finishGame(){clearInterval(state.interval);$("game").classList.remove("active");$("results").classList.add("active");let total=state.questions.length,accuracy=Math.round(state.correct/total*100),d=getData();d.games++;d.xp+=state.score;d.best=Math.max(d.best,state.score);d.scores.unshift({mode:state.category|| (state.mode==="quick"?"Quick Play":"Endless"),score:state.score});d.scores=d.scores.slice(0,10);let add=[];if(d.games===1)add.push("First game");if(accuracy===100)add.push("Perfect round");if(state.streak>=5)add.push("Hot streak");if(state.score>=1000)add.push("1,000-point club");if(d.games>=10)add.push("10 games played");add.forEach(b=>{if(!d.badges.includes(b))d.badges.push(b)});saveData(d);$("finalScore").textContent=state.score.toLocaleString();$("finalCorrect").textContent=`${state.correct}/${total}`;$("finalAccuracy").textContent=accuracy+"%";$("resultTitle").textContent=accuracy>=80?"Arcade champion!":accuracy>=50?"Nice run!":"Keep leveling up!";$("resultMessage").textContent=`You answered ${state.correct} out of ${total} correctly and earned ${state.score.toLocaleString()} points.`}
+function quitGame(){clearInterval(state.interval);goHome()}
+function goHome(){$("game").classList.remove("active");$("results").classList.remove("active");$("home").classList.remove("hide");renderProfile()}
+function getAudio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tone(freq,dur,volume=.045,wave="sine"){try{let ctx=getAudio(),o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;o.frequency.value=freq;g.gain.setValueAtTime(volume,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+dur)}catch(e){}}
+function toggleMusic(){if(musicOn){stopMusic();return}try{getAudio();musicOn=true;$("musicToggle").textContent="🎵 Music: On";$("musicToggle").setAttribute("aria-pressed","true");playMusicLoop()}catch(e){$("musicToggle").textContent="Audio unavailable"}}
+function playMusicLoop(){if(!musicOn)return;const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];const bass=[130.81,164.81,196,164.81];const ctx=getAudio();let t=ctx.currentTime;for(let i=0;i<melody.length;i++){let o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=melody[(musicStep+i)%melody.length];g.gain.setValueAtTime(.0001,t+i*.19);g.gain.exponentialRampToValueAtTime(.018,t+i*.19+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.19+.17);o.connect(g);g.connect(ctx.destination);o.start(t+i*.19);o.stop(t+i*.19+.18)}let b=ctx.createOscillator(),bg=ctx.createGain();b.type="sine";b.frequency.value=bass[Math.floor(musicStep/4)%bass.length];bg.gain.setValueAtTime(.0001,t);bg.gain.exponentialRampToValueAtTime(.012,t+.05);bg.gain.exponentialRampToValueAtTime(.0001,t+2.95);b.connect(bg);bg.connect(ctx.destination);b.start(t);b.stop(t+3);musicStep=(musicStep+melody.length)%melody.length;musicTimer=setTimeout(playMusicLoop,melody.length*190)}
+function stopMusic(){musicOn=false;if(musicTimer)clearTimeout(musicTimer);musicTimer=null;$("musicToggle").textContent="🎵 Music: Off";$("musicToggle").setAttribute("aria-pressed","false")}
+renderCategories();renderProfile();
+</script>
+</body>
+</html>
